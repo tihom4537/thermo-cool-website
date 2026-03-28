@@ -94,7 +94,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-base text-white/55 leading-relaxed mb-7"
             >
-              The world's first biodegradable thermocol made from crop stubble and
+              The world&apos;s first biodegradable thermocol made from crop stubble and
               mycelium — matching EPS performance while eliminating plastic,
               regulatory risk, and environmental damage.
             </motion.p>

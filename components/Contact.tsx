@@ -35,11 +35,11 @@ export default function Contact() {
             className="text-4xl md:text-5xl font-black text-white mb-5"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            Let's Build a{" "}
+            Let&apos;s Build a{" "}
             <span className="gradient-text">Greener Future</span>
           </h2>
           <p className="text-white/55 text-lg max-w-xl mx-auto">
-            Whether you're a brand, investor, manufacturer, or partner — we'd love to talk.
+            Whether you&apos;re a brand, investor, manufacturer, or partner — we&apos;d love to talk.
           </p>
         </motion.div>
 
@@ -107,7 +107,7 @@ export default function Contact() {
                     Message Sent!
                   </h3>
                   <p className="text-white/55">
-                    Thank you for reaching out. We'll get back to you within 24 hours.
+                    Thank you for reaching out. We&apos;ll get back to you within 24 hours.
                   </p>
                   <button
                     onClick={() => { setSent(false); setForm({ name: "", email: "", company: "", message: "" }); }}

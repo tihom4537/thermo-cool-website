@@ -72,7 +72,7 @@ export default function Process() {
           className="text-center mb-16"
         >
           <p className="text-[#48C774] text-sm font-bold uppercase tracking-widest mb-3">
-            How It's Made
+            How It&apos;s Made
           </p>
           <h2
             className="text-4xl md:text-5xl font-black text-white mb-5"
