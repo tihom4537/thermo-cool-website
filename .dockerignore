@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Next.js build output
+.next
+out
+
+# Environment files (never bake secrets into image)
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.gitignore
+.github
+
+# Docker files themselves
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Dev tools
+.eslintcache
+.DS_Store
+*.swp
+*.swo
+.vscode
+.idea
+
+# Test output
+coverage
+.nyc_output
+
+# Scripts (not needed at runtime)
+scripts/
+
+# Docs
+README.md
+*.md

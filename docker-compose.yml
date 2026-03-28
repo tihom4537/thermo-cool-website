@@ -1,0 +1,49 @@
+version: "3.9"
+
+# ──────────────────────────────────────────────────────────
+#  Thermo-Mool Docker Compose
+#
+#  LOCAL DEV:  docker compose up dev
+#  PRODUCTION: docker compose up prod --build
+# ──────────────────────────────────────────────────────────
+
+services:
+
+  # ── Development (hot-reload, mounts source) ─────────────
+  dev:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules          # anonymous vol keeps container node_modules
+      - /app/.next                  # anonymous vol for build cache
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+    command: sh -c "npm install && npm run dev"
+    profiles: [dev]
+
+  # ── Production (optimised standalone build) ─────────────
+  prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    image: thermo-mool:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    profiles: [prod]
